@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-red: #FF2E3B;
+  --color-brand-red-dark: #E51B24;
+  --color-brand-black: #0B0B0B;
+  --color-brand-black-light: #161616;
+  --color-brand-black-hover: #222222;
+  --color-brand-gray: #7F7F7F;
+  --color-brand-light-gray: #F5F5F7;
+  --color-brand-border: #1E1E1E;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #0B0B0B;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Force dark mode styling style by default to represent Nike/Adidas premium dark look */
+.dark-theme {
+  --background: #0B0B0B;
+  --foreground: #F5F5F7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2E3B;
+}
+
+/* Performance selection color */
+::selection {
+  background-color: #FF2E3B;
+  color: #FFFFFF;
+}
+
+/* Utility layout helpers */
+.glassmorphism {
+  background: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  color: transparent;
+}
+
+.text-stroke-hover:hover {
+  -webkit-text-stroke: 1px #FF2E3B;
 }
